@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{REPORT_TITLE}}</title>
+  <style>
+    :root{--ink:#17352d;--muted:#526860;--paper:#f6f0e4;--white:#fffaf1;--green:#1f684f;--soft:#dce9df;--gold:#bd7b24;--gold-soft:#f4e2c3;--red:#9b3f32;--red-soft:#f3dcd5;--line:#d9d0c0;--shadow:0 18px 50px rgba(37,54,47,.10)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;color:var(--ink);background:var(--paper);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.65}
+    h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif;text-wrap:balance} h1{font-size:clamp(3rem,8vw,7rem);line-height:.95;letter-spacing:-.06em;margin:18px 0} h2{font-size:clamp(2rem,4vw,3.6rem);line-height:1.05;margin:0} h3{margin:0 0 8px;font-size:1.15rem}
+    p{margin:0;color:var(--muted);text-wrap:pretty}.shell{max-width:1240px;margin:auto;padding:0 28px}.hero{min-height:72vh;padding:72px 0 48px;border-bottom:1px solid var(--line);display:grid;align-content:space-between}.eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}.lead{max-width:720px;font-size:1.05rem}
+    .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}.meta div,.metric,.card,.action,.risk,.scenario,.diagnosis{background:var(--white)}.meta div{padding:16px}.label{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}.meta strong{display:block;margin-top:4px}
+    nav{position:sticky;top:0;z-index:3;background:rgba(23,53,45,.96);backdrop-filter:blur(12px);overflow:auto;white-space:nowrap}nav .shell{display:flex;gap:24px}nav a{display:block;padding:13px 0;color:#dce9df;text-decoration:none;font-size:.78rem;font-weight:700}nav a:hover,nav a:focus{color:#e6c58e}
+    section{padding:72px 0;border-bottom:1px solid var(--line)}.section-head{display:grid;grid-template-columns:90px 1fr;gap:18px;align-items:start;margin-bottom:32px}.num{font:700 3.4rem/1 Georgia,serif;color:var(--gold)}
+    .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{padding:22px;border:1px solid var(--line);min-height:145px}.metric strong{display:block;font:700 clamp(1.8rem,4vw,3rem)/1 Georgia,serif;margin:20px 0 8px}.metric.good strong{color:var(--green)}.metric.warn strong{color:var(--gold)}.metric.bad strong{color:var(--red)}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{padding:24px;border:1px solid var(--line)}table{width:100%;border-collapse:collapse;background:var(--white)}th,td{padding:13px;text-align:left;border-bottom:1px solid var(--line);font-size:.86rem}th{color:var(--muted);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+    .diagnosis{padding:26px;border:1px solid var(--line)}.diagnosis-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.diagnosis ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:.9rem}.diagnosis .panel{padding:18px;background:var(--paper);border:1px solid var(--line)}
+    .risks,.actions,.scenarios{display:grid;gap:12px}.risk,.action,.scenario{display:grid;grid-template-columns:130px 1fr;gap:22px;padding:22px;border:1px solid var(--line)}.tag{align-self:start;display:inline-block;width:max-content;padding:4px 8px;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--gold-soft);color:#6f4618}.tag.high{background:var(--red-soft);color:var(--red)}.tag.good{background:var(--soft);color:var(--green)}.action-index{font:700 2.2rem/1 Georgia,serif;color:var(--gold)}.action ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:.88rem}
+    .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}.phase{padding:22px;background:var(--ink);color:white;min-height:230px}.phase:nth-child(even){background:#23483e}.phase .label{color:#d8b77d}.phase p{color:#c6d2cc;font-size:.84rem;margin-top:12px}.phase b{display:block;margin-top:8px}
+    .note{padding:18px;background:var(--gold-soft);border-left:4px solid var(--gold);font-size:.82rem;color:#62451e}.footer{padding:48px 0 80px;color:var(--muted);font-size:.8rem}.print{position:fixed;right:18px;bottom:18px;border:0;background:var(--ink);color:white;padding:11px 16px;cursor:pointer;box-shadow:var(--shadow)}
+    @media(max-width:800px){.meta,.metrics,.grid-2,.timeline,.diagnosis-grid{grid-template-columns:1fr}.section-head,.risk,.action,.scenario{grid-template-columns:1fr}.hero{min-height:auto}.num{font-size:2rem}.shell{padding:0 18px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    @media print{nav,.print{display:none}.shell{max-width:none;padding:0}.hero{min-height:auto}.card,.metric,.risk,.action,.scenario,.phase,.diagnosis{break-inside:avoid}section{padding:36px 0}.phase{background:white!important;color:var(--ink);border:1px solid var(--line)}.phase p{color:var(--muted)}}
+  </style>
+</head>
+<body>
+  <header class="hero shell">
+    <div><div class="eyebrow">Holistic Financial Plan</div><h1>{{REPORT_TITLE}}</h1><p class="lead">{{EXECUTIVE_SUMMARY}}</p></div>
+    <div class="meta"><div><span class="label">資料日期</span><strong>{{AS_OF}}</strong></div><div><span class="label">幣別</span><strong>{{CURRENCY}}</strong></div><div><span class="label">規劃範圍</span><strong>{{SCOPE}}</strong></div><div><span class="label">資料完整度</span><strong>{{COMPLETENESS}}</strong></div></div>
+  </header>
+  <nav><div class="shell"><a href="#dashboard">儀表板</a><a href="#diagnosis">現況總結</a><a href="#risks">風險</a><a href="#protection">保障缺口</a><a href="#actions">建議</a><a href="#roadmap">行動路線</a><a href="#notes">假設與聲明</a></div></nav>
+  <main class="shell">
+    <section id="dashboard"><div class="section-head"><div class="num">01</div><div><div class="eyebrow">Financial Snapshot</div><h2>一頁式財務儀表板</h2></div></div><div class="metrics">{{METRICS}}</div></section>
+    <section id="diagnosis"><div class="section-head"><div class="num">02</div><div><div class="eyebrow">Current Financial Diagnosis</div><h2>個人財務現況總結</h2></div></div><div class="diagnosis">{{DIAGNOSIS}}</div></section>
+    <section id="risks"><div class="section-head"><div class="num">03</div><div><div class="eyebrow">Risk Radar</div><h2>最需要先處理的風險</h2></div></div><div class="risks">{{RISKS}}</div></section>
+    <section id="protection"><div class="section-head"><div class="num">04</div><div><div class="eyebrow">Protection Gap</div><h2>保障雷達圖與缺口明細</h2></div></div><div class="diagnosis">{{PROTECTION_DIAGNOSIS}}</div></section>
+    <section id="actions"><div class="section-head"><div class="num">05</div><div><div class="eyebrow">Priority Actions</div><h2>關鍵調整建議</h2></div></div><div class="actions">{{ACTIONS}}</div></section>
+    <section id="roadmap"><div class="section-head"><div class="num">06</div><div><div class="eyebrow">Execution Roadmap</div><h2>7 / 30 / 90 / 365 天計畫</h2></div></div><div class="timeline">{{TIMELINE}}</div></section>
+    <section id="notes"><div class="section-head"><div class="num">07</div><div><div class="eyebrow">Assumptions & Boundaries</div><h2>假設、待確認與重要聲明</h2></div></div><div class="note">{{NOTES}}</div></section>
+  </main>
+  <footer class="footer shell">本報告用於教育與規劃討論，不構成投資、保險、稅務或法律意見。實際決策前請查核最新規定與商品條款，並視需要諮詢合格專業人士。</footer>
+  <button class="print" onclick="window.print()">列印 / 儲存 PDF</button>
+</body>
+</html>

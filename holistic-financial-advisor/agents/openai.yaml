@@ -1,0 +1,4 @@
+interface:
+  display_name: "全方位理財顧問"
+  short_description: "逐步盤點財務現況、分析風險並產出行動型 HTML 理財報告"
+  default_prompt: "使用 $holistic-financial-advisor 引導我完成全方位理財盤點，並產出一份 HTML 行動報告。"
